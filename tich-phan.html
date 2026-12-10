@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nguyên hàm và tích phân — Toán 12</title>
+  <meta name="description" content="Bảng nguyên hàm, đổi biến, tích phân từng phần, công thức Newton–Leibniz và diện tích hình phẳng.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">∫</span><span><strong>Toán 12</strong><small>Sổ tay chi tiết</small></span></a>
+    <button class="theme-toggle" type="button">Giao diện tối</button>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Mục lục</button>
+    <nav class="site-nav" id="site-nav">
+      <a href="index.html">Trang chủ</a><a href="khao-sat.html">Khảo sát</a><a href="tich-phan.html">Tích phân</a><a href="oxyz.html">Oxyz</a><a href="xac-suat.html">Xác suất</a><a href="mu-logarit.html">Mũ &amp; log</a><a href="so-phuc.html">Số phức</a><a href="cong-thuc.html">Công thức</a><a href="luyen-tap.html">Luyện tập</a>
+    </nav>
+  </header>
+  <main id="noi-dung" class="wrap page">
+    <div class="layout">
+      <aside class="toc">
+        <strong>Trong trang</strong>
+        <a href="#nguyen-ham">Nguyên hàm</a>
+        <a href="#bang">Bảng cơ bản</a>
+        <a href="#ky-thuat">Đổi biến và từng phần</a>
+        <a href="#xac-dinh">Tích phân xác định</a>
+        <a href="#dien-tich">Diện tích</a>
+        <a href="#bai-tap">Bài tập</a>
+      </aside>
+      <article class="prose">
+        <p class="kicker">Chương bắt buộc</p>
+        <h1>Nguyên hàm và tích phân</h1>
+        <p class="lead">Nguyên hàm là phép đi ngược của đạo hàm. Tích phân xác định đo phần diện tích có dấu và, khi đã có nguyên hàm, được tính bằng hiệu giá trị tại hai đầu mút.</p>
+
+        <h2 id="nguyen-ham">1. Định nghĩa và tính chất</h2>
+        <p>\(F\) là một nguyên hàm của \(f\) trên \(K\) nếu \(F'(x)=f(x)\) với mọi \(x\in K\). Khi ấy họ nguyên hàm là \(F(x)+C\), viết \(\displaystyle\int f(x)\,dx=F(x)+C\).</p>
+        <ul>
+          <li>\(\displaystyle\int\bigl(f+g\bigr)=\int f+\int g\).</li>
+          <li>\(\displaystyle\int kf=k\int f\) với \(k\) là hằng số.</li>
+          <li>Nếu \(F\) là nguyên hàm của \(f\) thì \(\displaystyle\int f(ax+b)\,dx=\dfrac{1}{a}F(ax+b)+C\), \(a\ne 0\).</li>
+        </ul>
+
+        <h2 id="bang">2. Bảng cần nhớ</h2>
+        <table>
+          <thead><tr><th class="left">Hàm số</th><th class="left">Một nguyên hàm</th></tr></thead>
+          <tbody>
+            <tr><td class="left">\(x^n\), \(n\ne -1\)</td><td class="left">\(\dfrac{x^{n+1}}{n+1}\)</td></tr>
+            <tr><td class="left">\(\dfrac{1}{x}\)</td><td class="left">\(\ln|x|\)</td></tr>
+            <tr><td class="left">\(e^x\)</td><td class="left">\(e^x\)</td></tr>
+            <tr><td class="left">\(a^x\), \(a&gt;0\), \(a\ne 1\)</td><td class="left">\(\dfrac{a^x}{\ln a}\)</td></tr>
+            <tr><td class="left">\(\sin x\)</td><td class="left">\(-\cos x\)</td></tr>
+            <tr><td class="left">\(\cos x\)</td><td class="left">\(\sin x\)</td></tr>
+            <tr><td class="left">\(\dfrac{1}{\cos^2 x}\)</td><td class="left">\(\tan x\)</td></tr>
+            <tr><td class="left">\(\dfrac{1}{1+x^2}\)</td><td class="left">\(\arctan x\)</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="ky-thuat">3. Hai kỹ thuật</h2>
+        <div class="callout theorem">
+          <div class="label">Từng phần</div>
+          <p>\(\displaystyle\int u\,dv=uv-\int v\,du\). Chọn \(u\) là phần trở nên đơn giản sau khi đạo hàm: thường là đa thức đứng trước \(\ln\), hoặc đa thức đứng trước \(e^{ax}\), \(\sin\), \(\cos\).</p>
+        </div>
+        <div class="callout example">
+          <div class="label">Ví dụ 1</div>
+          <p>Tính \(\displaystyle\int xe^x\,dx\).</p>
+          <ol class="steps">
+            <li>Đặt \(u=x\), \(dv=e^x\,dx\). Khi ấy \(du=dx\), \(v=e^x\).</li>
+            <li>\(\displaystyle\int xe^x\,dx=xe^x-\int e^x\,dx=e^x(x-1)+C\).</li>
+          </ol>
+        </div>
+        <div class="callout example">
+          <div class="label">Ví dụ 2 — đổi biến nhìn thấy ngay</div>
+          <p>Tính \(\displaystyle\int 2x(x^2+1)^4\,dx\).</p>
+          <p>Đặt \(t=x^2+1\), \(dt=2x\,dx\). Tích phân trở thành \(\displaystyle\int t^4\,dt=\dfrac{t^5}{5}+C=\dfrac{(x^2+1)^5}{5}+C\).</p>
+        </div>
+        <div class="callout note">
+          <div class="label">Đổi biến lượng giác</div>
+          <p>Khi gặp \(\sqrt{a^2-x^2}\), đặt \(x=a\sin t\) với \(t\in\left[-\dfrac{\pi}{2};\dfrac{\pi}{2}\right]\). Khi gặp \(x^2+a^2\) dưới căn, đặt \(x=a\tan t\). Với các bài lớp 12 thông thường, ưu tiên nhận dạng \(f'(x)[f(x)]^n\) trước.</p>
+        </div>
+
+        <h2 id="xac-dinh">4. Tích phân xác định</h2>
+        <p>Nếu \(f\) liên tục trên \([a;b]\) và \(F\) là một nguyên hàm thì công thức Newton–Leibniz cho</p>
+        <div class="formula">\[\int_a^b f(x)\,dx=F(b)-F(a).\]</div>
+        <p>Tính chất dùng nhiều: đổi cận khi đổi dấu, tách tổng, và cận trên bằng cận dưới thì tích phân bằng \(0\). Hàm liên tục trên đoạn đóng thì tích phân tồn tại; đừng lấy tích phân qua điểm hàm bị đứt, chẳng hạn \(\displaystyle\int_{-1}^{1}\dfrac{1}{x}\,dx\) không tính bằng \(\ln|x|\) từ \(-1\) đến \(1\).</p>
+        <div class="callout example">
+          <div class="label">Ví dụ 3</div>
+          <p>\(\displaystyle\int_0^1(2x+1)\,dx=\bigl[x^2+x\bigr]_0^1=2\).</p>
+          <p>\(\displaystyle\int_1^e\dfrac{1}{x}\,dx=\bigl[\ln|x|\bigr]_1^e=1\).</p>
+        </div>
+
+        <h2 id="dien-tich">5. Diện tích hình phẳng</h2>
+        <p>Diện tích hình giới hạn bởi đồ thị \(y=f(x)\), \(y=g(x)\) và hai đường \(x=a\), \(x=b\), với \(f,g\) liên tục, là</p>
+        <div class="formula">\[S=\int_a^b\bigl|f(x)-g(x)\bigr|\,dx.\]</div>
+        <p>Nếu trên \([a;b]\) luôn có \(f(x)\ge g(x)\) thì bỏ được dấu trị tuyệt đối. Nếu hai đồ thị cắt nhau bên trong đoạn, hãy chia đoạn tại hoành độ giao điểm.</p>
+        <div class="callout example">
+          <div class="label">Ví dụ 4</div>
+          <p>Tính diện tích giới hạn bởi \(y=x\) và \(y=x^2\).</p>
+          <ol class="steps">
+            <li>Phương trình hoành độ giao điểm: \(x=x^2\), nên \(x=0\) hoặc \(x=1\).</li>
+            <li>Trên \([0;1]\), \(x\ge x^2\).</li>
+            <li>\(S=\displaystyle\int_0^1(x-x^2)\,dx=\left[\dfrac{x^2}{2}-\dfrac{x^3}{3}\right]_0^1=\dfrac{1}{2}-\dfrac{1}{3}=\dfrac{1}{6}\).</li>
+          </ol>
+        </div>
+        <div class="callout warn">
+          <div class="label">Lỗi hay gặp</div>
+          <p>Quên trị tuyệt đối khi đường thẳng nằm dưới parabol một phần đoạn. Quên nhân \(\dfrac{1}{a}\) khi nguyên hàm của \(e^{ax}\) hoặc \(\sin(ax)\). Viết \(\ln x\) thay cho \(\ln|x|\) khi đối số có thể âm.</p>
+        </div>
+
+        <h2 id="bai-tap">Bài tập</h2>
+        <div class="exercise">
+          <p><strong>Bài 1.</strong> Tìm \(\displaystyle\int(3x^2-4x+1)\,dx\).</p>
+          <details class="solution"><summary>Xem lời giải</summary><p>\(x^3-2x^2+x+C\).</p></details>
+        </div>
+        <div class="exercise">
+          <p><strong>Bài 2.</strong> Tính \(\displaystyle\int_0^{\pi/2}\cos x\,dx\).</p>
+          <details class="solution"><summary>Xem lời giải</summary><p>\(\bigl[\sin x\bigr]_0^{\pi/2}=1\).</p></details>
+        </div>
+        <div class="exercise">
+          <p><strong>Bài 3.</strong> Diện tích giới hạn bởi \(y=4-x^2\) và trục hoành.</p>
+          <details class="solution">
+            <summary>Xem lời giải</summary>
+            <p>Parabol cắt \(Ox\) tại \(x=\pm 2\) và nằm trên \(Ox\) giữa hai nghiệm. \(S=\displaystyle\int_{-2}^{2}(4-x^2)\,dx=2\int_0^{2}(4-x^2)\,dx=2\left[4x-\dfrac{x^3}{3}\right]_0^2=2\left(8-\dfrac{8}{3}\right)=\dfrac{32}{3}\).</p>
+          </details>
+        </div>
+        <div class="exercise">
+          <p><strong>Bài 4.</strong> Tính \(\displaystyle\int_0^1 x e^x\,dx\).</p>
+          <details class="solution">
+            <summary>Xem lời giải</summary>
+            <p>Nguyên hàm \(e^x(x-1)\). Hiệu tại \(1\) và \(0\): \(0-(-1)=1\).</p>
+          </details>
+        </div>
+        <div class="done-row">
+          <button class="btn ghost" type="button" data-done="tich-phan">Đánh dấu đã học xong</button>
+          <a class="btn primary" href="oxyz.html">Chương tiếp: Oxyz</a>
+        </div>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="wrap"><p>Nguyên hàm và tích phân · Toán 12</p><p><a href="index.html">Về trang chủ</a></p></div></footer>
+</body>
+</html>

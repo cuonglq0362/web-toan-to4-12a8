@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luyện tập Toán 12</title>
+  <meta name="description" content="12 câu trắc nghiệm Toán 12 có chấm điểm và lời giải ngắn.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/quiz.js"></script>
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">∫</span><span><strong>Toán 12</strong><small>Sổ tay chi tiết</small></span></a>
+    <button class="theme-toggle" type="button">Giao diện tối</button>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Mục lục</button>
+    <nav class="site-nav" id="site-nav">
+      <a href="index.html">Trang chủ</a><a href="khao-sat.html">Khảo sát</a><a href="tich-phan.html">Tích phân</a><a href="oxyz.html">Oxyz</a><a href="xac-suat.html">Xác suất</a><a href="mu-logarit.html">Mũ &amp; log</a><a href="so-phuc.html">Số phức</a><a href="cong-thuc.html">Công thức</a><a href="luyen-tap.html">Luyện tập</a>
+    </nav>
+  </header>
+  <main id="noi-dung" class="wrap page">
+    <p class="kicker">12 câu · có lời giải</p>
+    <h1>Luyện tập ngắn</h1>
+    <p class="lead">Mỗi chương có ít nhất một câu. Chọn đáp án rồi bấm chấm. Câu đúng được viền xanh, câu cần xem lại được viền đỏ, kèm một dòng lý do.</p>
+    <div class="scorebox card" id="scorebox" hidden></div>
+    <form id="quiz-form">
+      <div id="quiz-root"></div>
+      <div class="inline-actions">
+        <button class="btn primary" type="submit">Chấm bài</button>
+        <button class="btn ghost" id="quiz-reset" type="button">Làm lại</button>
+      </div>
+    </form>
+  </main>
+  <footer class="site-footer"><div class="wrap"><p>Sau khi chấm, mở lại chương của những câu viền đỏ.</p><p><a href="cong-thuc.html">Xem sổ công thức</a></p></div></footer>
+</body>
+</html>

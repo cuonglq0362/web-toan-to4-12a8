@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toán 12 — Sổ tay chi tiết</title>
+  <meta name="description" content="Ôn Toán 12: khảo sát hàm số, tích phân, tọa độ không gian, xác suất, mũ logarit và số phức. Có ví dụ giải chậm và bài luyện.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">∫</span>
+      <span><strong>Toán 12</strong><small>Sổ tay chi tiết</small></span>
+    </a>
+    <button class="theme-toggle" type="button">Giao diện tối</button>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Mục lục</button>
+    <nav class="site-nav" id="site-nav">
+      <a href="index.html">Trang chủ</a>
+      <a href="khao-sat.html">Khảo sát</a>
+      <a href="tich-phan.html">Tích phân</a>
+      <a href="oxyz.html">Oxyz</a>
+      <a href="xac-suat.html">Xác suất</a>
+      <a href="mu-logarit.html">Mũ &amp; log</a>
+      <a href="so-phuc.html">Số phức</a>
+      <a href="cong-thuc.html">Công thức</a>
+      <a href="luyen-tap.html">Luyện tập</a>
+    </nav>
+  </header>
+
+  <main id="noi-dung" class="wrap page">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="kicker">Chương trình GDPT 2018</p>
+        <h1>Học Toán 12 chậm, rõ, và có chỗ để tự kiểm tra.</h1>
+        <p class="lead">Bốn mạch bắt buộc của lớp 12: ứng dụng đạo hàm, nguyên hàm và tích phân, tọa độ trong không gian, xác suất có điều kiện. Kèm phần ôn mũ, lôgarit và chuyên đề số phức vì hai mảng này vẫn quyết định nhiều câu trong đề.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="khao-sat.html">Bắt đầu từ khảo sát hàm số</a>
+          <a class="btn ghost" href="luyen-tap.html">Làm 12 câu kiểm tra</a>
+        </div>
+      </div>
+      <aside class="panel hero-side">
+        <div class="stat">
+          <b>6</b>
+          <span>chương có lý thuyết, ví dụ và bài tập</span>
+        </div>
+        <div class="stat">
+          <b data-progress-label>0/6 chương đã đánh dấu</b>
+          <span>Tiến độ lưu trên máy này</span>
+          <div class="progress-line" aria-hidden="true"><span data-progress-bar></span></div>
+        </div>
+        <div class="stat">
+          <b>\(\displaystyle\int_0^1(x-x^2)\,dx=\dfrac{1}{6}\)</b>
+          <span>Một kết quả nên nhớ trước khi tính diện tích</span>
+        </div>
+      </aside>
+    </section>
+
+    <section>
+      <h2>Lộ trình đọc</h2>
+      <div class="grid cards">
+        <article class="card">
+          <p class="meta">Buổi 1–2 · Bắt buộc</p>
+          <h3>Khảo sát hàm số</h3>
+          <p>Đồng biến, nghịch biến, cực trị, giá trị lớn nhất và nhỏ nhất, tiệm cận, bảng biến thiên.</p>
+          <p><a class="chapter-link" href="khao-sat.html">Vào chương</a> <span data-check="khao-sat" hidden>✓ đã học</span></p>
+        </article>
+        <article class="card">
+          <p class="meta">Buổi 3 · Bắt buộc</p>
+          <h3>Nguyên hàm và tích phân</h3>
+          <p>Bảng nguyên hàm, đổi biến, từng phần, Newton–Leibniz và diện tích hình phẳng.</p>
+          <p><a class="chapter-link" href="tich-phan.html">Vào chương</a> <span data-check="tich-phan" hidden>✓ đã học</span></p>
+        </article>
+        <article class="card">
+          <p class="meta">Buổi 4 · Bắt buộc</p>
+          <h3>Tọa độ trong không gian</h3>
+          <p>Vectơ, mặt phẳng, đường thẳng, mặt cầu, góc và khoảng cách.</p>
+          <p><a class="chapter-link" href="oxyz.html">Vào chương</a> <span data-check="oxyz" hidden>✓ đã học</span></p>
+        </article>
+        <article class="card">
+          <p class="meta">Buổi 5 · Bắt buộc</p>
+          <h3>Xác suất có điều kiện</h3>
+          <p>Xác suất cổ điển để lấy đà, rồi công thức nhân, toàn phần và Bayes.</p>
+          <p><a class="chapter-link" href="xac-suat.html">Vào chương</a> <span data-check="xac-suat" hidden>✓ đã học</span></p>
+        </article>
+        <article class="card">
+          <p class="meta">Ôn lớp 11</p>
+          <h3>Mũ và lôgarit</h3>
+          <p>Tính chất, phương trình, bất phương trình và đồ thị. Đặt ẩn phụ là phản xạ cần có.</p>
+          <p><a class="chapter-link" href="mu-logarit.html">Vào chương</a> <span data-check="mu-logarit" hidden>✓ đã học</span></p>
+        </article>
+        <article class="card">
+          <p class="meta">Chuyên đề</p>
+          <h3>Số phức</h3>
+          <p>Dạng đại số, môđun, liên hợp và phương trình bậc hai vô nghiệm thực.</p>
+          <p><a class="chapter-link" href="so-phuc.html">Vào chương</a> <span data-check="so-phuc" hidden>✓ đã học</span></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="grid two" style="margin-top: 22px">
+      <article class="card">
+        <h2>Cách dùng sổ này</h2>
+        <ol class="steps">
+          <li>Đọc định lý, rồi làm ví dụ bằng tay trước khi mở lời giải.</li>
+          <li>Với khảo sát và tích phân, dùng công cụ ở cuối trang để thử số của riêng bạn.</li>
+          <li>Đánh dấu “đã học xong” khi bạn giải lại được ví dụ mà không nhìn.</li>
+          <li>Chốt bằng <a href="cong-thuc.html">sổ công thức</a> và <a href="luyen-tap.html">12 câu trắc nghiệm</a>.</li>
+        </ol>
+      </article>
+      <article class="card">
+        <h2>Ba lỗi làm rơi điểm</h2>
+        <ul>
+          <li>Thấy \(f'>0\) trên từng khoảng rồi kết luận hàm đồng biến trên cả tập xác định.</li>
+          <li>Quên điều kiện khi giải logarit hoặc khi đặt \(t=2^x\).</li>
+          <li>Tính tích phân của hiệu hai đồ thị mà không xét đồ thị nào nằm trên.</li>
+        </ul>
+        <p>Mỗi chương có một mục “Lỗi hay gặp” để chặn đúng các chỗ này.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Nội dung để ôn tập. Đối chiếu với sách giáo khoa lớp bạn đang học trước bài kiểm tra.</p>
+      <p>Công thức hiển thị đẹp khi máy có mạng, nhờ KaTeX.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Số phức — chuyên đề Toán 12</title>
+  <meta name="description" content="Dạng đại số của số phức, phép toán, môđun, liên hợp và phương trình bậc hai.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">∫</span><span><strong>Toán 12</strong><small>Sổ tay chi tiết</small></span></a>
+    <button class="theme-toggle" type="button">Giao diện tối</button>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Mục lục</button>
+    <nav class="site-nav" id="site-nav">
+      <a href="index.html">Trang chủ</a><a href="khao-sat.html">Khảo sát</a><a href="tich-phan.html">Tích phân</a><a href="oxyz.html">Oxyz</a><a href="xac-suat.html">Xác suất</a><a href="mu-logarit.html">Mũ &amp; log</a><a href="so-phuc.html">Số phức</a><a href="cong-thuc.html">Công thức</a><a href="luyen-tap.html">Luyện tập</a>
+    </nav>
+  </header>
+  <main id="noi-dung" class="wrap page">
+    <div class="layout">
+      <aside class="toc">
+        <strong>Trong trang</strong>
+        <a href="#dai-so">Dạng đại số</a>
+        <a href="#phep-toan">Phép toán</a>
+        <a href="#modun">Môđun và liên hợp</a>
+        <a href="#bac-hai">Phương trình bậc hai</a>
+        <a href="#cong-cu">Máy tính nháp</a>
+        <a href="#bai-tap">Bài tập</a>
+      </aside>
+      <article class="prose">
+        <p class="kicker">Chuyên đề học tập</p>
+        <h1>Số phức</h1>
+        <p class="lead">Số phức cho phép mọi phương trình bậc hai có nghiệm. Trên mặt phẳng, điểm \((a;b)\) biểu diễn \(a+bi\); môđun chính là khoảng cách từ điểm ấy đến gốc.</p>
+
+        <h2 id="dai-so">1. Dạng đại số</h2>
+        <p>Đơn vị ảo \(i\) thỏa \(i^2=-1\). Mỗi số phức viết duy nhất thành \(z=a+bi\) với \(a,b\in\mathbb{R}\): \(a\) là phần thực, \(b\) là phần ảo. Hai số phức bằng nhau khi cùng phần thực và cùng phần ảo. Số thực là số phức có phần ảo bằng \(0\).</p>
+        <p>Lũy thừa của \(i\) tuần hoàn theo chu kỳ \(4\): \(i^1=i\), \(i^2=-1\), \(i^3=-i\), \(i^4=1\), rồi lặp lại. Muốn tính \(i^n\), chia \(n\) cho \(4\) và xem số dư.</p>
+
+        <h2 id="phep-toan">2. Phép toán</h2>
+        <div class="formula">\[(a+bi)+(c+di)=(a+c)+(b+d)i\]</div>
+        <div class="formula">\[(a+bi)(c+di)=(ac-bd)+(ad+bc)i\]</div>
+        <p>Phép trừ làm từng phần. Phép chia cho \(c+di\ne 0\) thực hiện bằng cách nhân tử và mẫu với liên hợp của mẫu:</p>
+        <div class="formula">\[\dfrac{a+bi}{c+di}=\dfrac{(a+bi)(c-di)}{c^2+d^2}.\]</div>
+        <div class="callout example">
+          <div class="label">Ví dụ 1</div>
+          <p>\((1+2i)(3-i)=3-i+6i-2i^2=3+5i+2=5+5i\).</p>
+          <p>\(\dfrac{1+i}{1-i}=\dfrac{(1+i)^2}{1+1}=\dfrac{1+2i-1}{2}=i\).</p>
+        </div>
+
+        <h2 id="modun">3. Môđun và liên hợp</h2>
+        <p>Liên hợp của \(z=a+bi\) là \(\overline z=a-bi\). Môđun \(|z|=\sqrt{a^2+b^2}\). Các hệ thức nên thuộc lòng: \(z\overline z=|z|^2\), \(|z_1z_2|=|z_1|\,|z_2|\), \(|\overline z|=|z|\), và \(z\) là số thực khi \(z=\overline z\).</p>
+        <div class="callout example">
+          <div class="label">Ví dụ 2</div>
+          <p>\(|3-4i|=\sqrt{9+16}=5\). Nếu \(|z-1|=2\) thì điểm biểu diễn \(z\) nằm trên đường tròn tâm \((1;0)\), bán kính \(2\).</p>
+        </div>
+        <div class="callout note">
+          <div class="label">Dạng lượng giác, khi cần</div>
+          <p>Nếu \(|z|=r\) và góc giữa tia \(Ox\) với tia từ gốc tới điểm biểu diễn là \(\varphi\), thì \(z=r(\cos\varphi+i\sin\varphi)\). Nhân hai số phức ứng với nhân môđun và cộng argument. Phần lớn bài chuyên đề mức cơ bản dừng ở dạng đại số.</p>
+        </div>
+
+        <h2 id="bac-hai">4. Phương trình bậc hai</h2>
+        <p>Với \(az^2+bz+c=0\), \(a\ne 0\), \(a,b,c\) thực, biệt thức \(\Delta=b^2-4ac\). Nếu \(\Delta\ge 0\), nghiệm thực như đã học. Nếu \(\Delta&lt;0\), đặt \(\Delta=-d\) với \(d&gt;0\), hai nghiệm phức liên hợp là</p>
+        <div class="formula">\[z=\dfrac{-b\pm i\sqrt{d}}{2a}.\]</div>
+        <div class="callout example">
+          <div class="label">Ví dụ 3</div>
+          <p>Giải \(z^2-2z+5=0\).</p>
+          <ol class="steps">
+            <li>\(\Delta=4-20=-16\).</li>
+            <li>\(z=\dfrac{2\pm\sqrt{-16}}{2}=\dfrac{2\pm 4i}{2}\).</li>
+            <li>Hai nghiệm \(1+2i\) và \(1-2i\).</li>
+          </ol>
+        </div>
+        <div class="callout warn">
+          <div class="label">Lỗi hay gặp</div>
+          <p>Viết \(\sqrt{-16}=-4\). Căn bậc hai trong số thực không nhận đối số âm; ở đây ta tách \(-16=16i^2\) rồi mới lấy \(\pm 4i\). Một lỗi nữa là quên rằng phần ảo của \(a+bi\) là \(b\), không phải \(bi\).</p>
+        </div>
+
+        <h2 id="cong-cu">Máy tính nháp</h2>
+        <form class="tool" id="complex-tool">
+          <p>Nhập \(z_1=a+bi\) và \(z_2=c+di\).</p>
+          <div class="fields">
+            <label>a <input id="z-a" value="1" inputmode="decimal"></label>
+            <label>b <input id="z-b" value="2" inputmode="decimal"></label>
+            <label>c <input id="z-c" value="3" inputmode="decimal"></label>
+            <label>d <input id="z-d" value="-1" inputmode="decimal"></label>
+            <button class="btn primary" type="submit">Tính</button>
+          </div>
+          <div class="output" id="complex-out"></div>
+        </form>
+
+        <h2 id="bai-tap">Bài tập</h2>
+        <div class="exercise">
+          <p><strong>Bài 1.</strong> Tìm phần thực và phần ảo của \((2-i)^2\).</p>
+          <details class="solution"><summary>Xem lời giải</summary><p>\((2-i)^2=4-4i+i^2=3-4i\). Phần thực \(3\), phần ảo \(-4\).</p></details>
+        </div>
+        <div class="exercise">
+          <p><strong>Bài 2.</strong> Tìm \(z\) thỏa \(2z+\overline z=3+2i\), biết cần xét dạng \(z=a+bi\).</p>
+          <details class="solution">
+            <summary>Xem lời giải</summary>
+            <p>\(2(a+bi)+(a-bi)=3a+bi=3+2i\). Suy ra \(3a=3\), \(b=2\). Vậy \(z=1+2i\).</p>
+          </details>
+        </div>
+        <div class="exercise">
+          <p><strong>Bài 3.</strong> Giải \(z^2+4=0\).</p>
+          <details class="solution"><summary>Xem lời giải</summary><p>\(z^2=-4\), \(z=\pm 2i\).</p></details>
+        </div>
+        <div class="done-row">
+          <button class="btn ghost" type="button" data-done="so-phuc">Đánh dấu đã học xong</button>
+          <a class="btn primary" href="cong-thuc.html">Mở sổ công thức</a>
+        </div>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="wrap"><p>Số phức · chuyên đề Toán 12</p><p><a href="index.html">Về trang chủ</a></p></div></footer>
+</body>
+</html>

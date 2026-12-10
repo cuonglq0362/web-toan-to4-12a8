@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Khảo sát hàm số — Toán 12</title>
+  <meta name="description" content="Đồng biến, nghịch biến, cực trị, GTLN GTNN, tiệm cận và bảng biến thiên của hàm số lớp 12.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">∫</span><span><strong>Toán 12</strong><small>Sổ tay chi tiết</small></span></a>
+    <button class="theme-toggle" type="button">Giao diện tối</button>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Mục lục</button>
+    <nav class="site-nav" id="site-nav">
+      <a href="index.html">Trang chủ</a>
+      <a href="khao-sat.html">Khảo sát</a>
+      <a href="tich-phan.html">Tích phân</a>
+      <a href="oxyz.html">Oxyz</a>
+      <a href="xac-suat.html">Xác suất</a>
+      <a href="mu-logarit.html">Mũ &amp; log</a>
+      <a href="so-phuc.html">Số phức</a>
+      <a href="cong-thuc.html">Công thức</a>
+      <a href="luyen-tap.html">Luyện tập</a>
+    </nav>
+  </header>
+  <main id="noi-dung" class="wrap page">
+    <div class="layout">
+      <aside class="toc">
+        <strong>Trong trang</strong>
+        <a href="#don-dieu">Tính đơn điệu</a>
+        <a href="#cuc-tri">Cực trị</a>
+        <a href="#gtln">GTLN và GTNN</a>
+        <a href="#tiem-can">Tiệm cận</a>
+        <a href="#bang">Bảng biến thiên</a>
+        <a href="#bai-tap">Bài tập</a>
+        <a href="#cong-cu">Công cụ xét dấu</a>
+      </aside>
+      <article class="prose">
+        <p class="kicker">Chương bắt buộc</p>
+        <h1>Ứng dụng đạo hàm để khảo sát hàm số</h1>
+        <p class="lead">Mục tiêu của chương là đọc được đạo hàm: chỗ hàm tăng, chỗ hàm giảm, đỉnh cục bộ, giá trị lớn nhất trên một đoạn, và hình dạng đồ thị khi \(x\) tiến ra vô cực hoặc tới điểm hàm không xác định.</p>
+
+        <h2 id="don-dieu">1. Tính đơn điệu</h2>
+        <p>Cho \(K\) là một khoảng, một đoạn hoặc một nửa khoảng. Hàm \(f\) đồng biến trên \(K\) nếu \(x_1&lt;x_2\) trong \(K\) kéo theo \(f(x_1)\le f(x_2)\). Nếu bất đẳng thức hàm là chặt, ta nói đồng biến chặt. Nghịch biến định nghĩa tương tự với dấu ngược lại.</p>
+        <div class="callout theorem">
+          <div class="label">Định lý</div>
+          <p>Giả sử \(f\) liên tục trên \(K\) và có đạo hàm trên phần trong của \(K\).</p>
+          <ul>
+            <li>Nếu \(f'(x)\ge 0\) với mọi \(x\) thuộc phần trong, và \(f'\) không đồng nhất \(0\) trên bất kỳ khoảng con nào, thì \(f\) đồng biến chặt trên \(K\).</li>
+            <li>Nếu \(f'(x)\le 0\) theo điều kiện tương tự thì \(f\) nghịch biến chặt trên \(K\).</li>
+          </ul>
+        </div>
+        <div class="callout warn">
+          <div class="label">Lỗi hay gặp</div>
+          <p>Với \(f(x)=\dfrac{x-2}{x+1}\), ta có \(f'(x)=\dfrac{3}{(x+1)^2}&gt;0\) trên từng khoảng \((-\infty;-1)\) và \((-1;+\infty)\). Hàm vẫn <em>không</em> đồng biến trên cả tập xác định, vì không so sánh được hai điểm nằm hai bên \(x=-1\).</p>
+        </div>
+        <div class="callout example">
+          <div class="label">Ví dụ 1</div>
+          <p>Tìm \(m\) để \(f(x)=x^3-3mx+1\) đồng biến trên \(\mathbb{R}\).</p>
+          <ol class="steps">
+            <li>\(f'(x)=3x^2-3m=3(x^2-m)\).</li>
+            <li>Cần \(x^2-m\ge 0\) với mọi số thực \(x\). Giá trị nhỏ nhất của \(x^2\) là \(0\), nên điều kiện là \(m\le 0\).</li>
+            <li>Khi \(m=0\), \(f'(x)=3x^2\) chỉ bằng \(0\) tại một điểm, hàm vẫn đồng biến chặt.</li>
+          </ol>
+          <p>Kết luận: \(m\le 0\).</p>
+        </div>
+
+        <h2 id="cuc-tri">2. Cực trị</h2>
+        <p>\(x_0\) là điểm cực đại nếu tồn tại một khoảng mở chứa \(x_0\) sao cho \(f(x)\le f(x_0)\) với mọi \(x\) trong khoảng đó, \(x\ne x_0\), và \(x_0\) thuộc tập xác định. Điểm cực tiểu đổi chiều bất đẳng thức. Giá trị \(f(x_0)\) là cực trị.</p>
+        <div class="callout theorem">
+          <div class="label">Điều kiện đủ</div>
+          <p>Nếu \(f\) có đạo hàm trên một khoảng chứa \(x_0\) và \(f'(x_0)=0\) hoặc \(f'(x_0)\) không tồn tại, đồng thời \(f'\) đổi dấu khi đi qua \(x_0\), thì \(x_0\) là điểm cực trị. Đổi từ dương sang âm: cực đại. Đổi từ âm sang dương: cực tiểu.</p>
+        </div>
+        <div class="callout example">
+          <div class="label">Ví dụ 2</div>
+          <p>Tìm cực trị của \(f(x)=x^3-3x+2\).</p>
+          <ol class="steps">
+            <li>\(f'(x)=3x^2-3=3(x-1)(x+1)\). \(f'(x)=0\) tại \(x=-1\) và \(x=1\).</li>
+            <li>Hệ số bậc cao của \(f'\) dương, nên \(f'\) dương ngoài hai nghiệm và âm giữa hai nghiệm.</li>
+            <li>\(f(-1)=4\), \(f(1)=0\).</li>
+          </ol>
+          <p>Cực đại bằng \(4\) tại \(x=-1\). Cực tiểu bằng \(0\) tại \(x=1\).</p>
+        </div>
+        <div class="callout note">
+          <div class="label">Hàm trùng phương</div>
+          <p>Với \(f(x)=ax^4+bx^2+c\), đặt \(t=x^2\ge 0\) khi cần tìm giá trị, còn để tìm cực trị thì xét \(f'(x)=4ax^3+2bx=2x(2ax^2+b)\). Luôn kiểm tra nghiệm \(x=0\).</p>
+        </div>
+
+        <h2 id="gtln">3. Giá trị lớn nhất và giá trị nhỏ nhất</h2>
+        <p>Trên đoạn \([a;b]\), nếu \(f\) liên tục thì GTLN và GTNN tồn tại. Cách làm chuẩn: tìm các điểm trong \((a;b)\) mà \(f'=0\) hoặc \(f'\) không tồn tại, tính \(f\) tại các điểm đó và tại hai đầu mút, rồi chọn số lớn nhất và số nhỏ nhất.</p>
+        <div class="callout example">
+          <div class="label">Ví dụ 3</div>
+          <p>Tìm GTLN, GTNN của \(f(x)=x+\dfrac{4}{x}\) trên \([1;4]\).</p>
+          <ol class="steps">
+            <li>\(f'(x)=1-\dfrac{4}{x^2}=\dfrac{x^2-4}{x^2}\). Trên \((1;4)\), nghiệm duy nhất là \(x=2\).</li>
+            <li>\(f(1)=5\), \(f(2)=4\), \(f(4)=5\).</li>
+          </ol>
+          <p>GTLN bằng \(5\), đạt tại \(x=1\) và \(x=4\). GTNN bằng \(4\), đạt tại \(x=2\).</p>
+        </div>
+        <form class="tool" id="quad-tool">
+          <h3>Công cụ: GTLN, GTNN của \(f(x)=ax^2+bx+c\) trên \([m;n]\)</h3>
+          <p>Dùng để kiểm tra bài bậc hai. Với hàm khác, hãy lập bảng theo ví dụ ở trên.</p>
+          <div class="fields">
+            <label>a <input id="quad-a" value="1" inputmode="decimal"></label>
+            <label>b <input id="quad-b" value="-2" inputmode="decimal"></label>
+            <label>c <input id="quad-c" value="0" inputmode="decimal"></label>
+            <label>m <input id="quad-m" value="0" inputmode="decimal"></label>
+            <label>n <input id="quad-n" value="3" inputmode="decimal"></label>
+            <button class="btn primary" type="submit">Tính</button>
+          </div>
+          <div class="output" id="quad-out"></div>
+        </form>
+
+        <h2 id="tiem-can">4. Đường tiệm cận</h2>
+        <p>Cho \(y=f(x)\).</p>
+        <ul>
+          <li>Đường \(x=x_0\) là tiệm cận đứng nếu ít nhất một giới hạn một phía của \(f(x)\) khi \(x\to x_0\) bằng \(+\infty\) hoặc \(-\infty\).</li>
+          <li>Đường \(y=y_0\) là tiệm cận ngang nếu \(\lim\limits_{x\to+\infty}f(x)=y_0\) hoặc giới hạn khi \(x\to-\infty\) bằng \(y_0\).</li>
+          <li>Đường \(y=ax+b\), \(a\ne 0\), là tiệm cận xiên nếu \(\lim\limits_{x\to+\infty}\bigl(f(x)-ax-b\bigr)=0\) hoặc giới hạn tương ứng khi \(x\to-\infty\) bằng \(0\). Thực hành: \(a=\lim\dfrac{f(x)}{x}\), rồi \(b=\lim\bigl(f(x)-ax\bigr)\).</li>
+        </ul>
+        <div class="callout example">
+          <div class="label">Ví dụ 4</div>
+          <p>\(f(x)=\dfrac{x^2+x+1}{x+1}\).</p>
+          <ol class="steps">
+            <li>Tập xác định: \(x\ne -1\). \(\lim\limits_{x\to -1}f(x)\) không hữu hạn, nên \(x=-1\) là tiệm cận đứng.</li>
+            <li>Chia đa thức: \(f(x)=x+\dfrac{1}{x+1}\).</li>
+            <li>Vậy \(y=x\) là tiệm cận xiên khi \(x\to\pm\infty\). Không có tiệm cận ngang.</li>
+          </ol>
+        </div>
+        <div class="callout note">
+          <div class="label">Phân thức hữu tỉ</div>
+          <p>Nếu bậc tử nhỏ hơn bậc mẫu, tiệm cận ngang là \(y=0\). Nếu hai bậc bằng nhau, tiệm cận ngang là tỉ số hai hệ số cao nhất. Nếu bậc tử lớn hơn bậc mẫu đúng \(1\), làm phép chia để tìm tiệm cận xiên.</p>
+        </div>
+
+        <h2 id="bang">5. Bảng biến thiên</h2>
+        <p>Một bài khảo sát đủ gồm: tập xác định, đạo hàm và các điểm tới hạn, giới hạn tại biên, bảng biến thiên, cực trị, tiệm cận, rồi phác đồ thị. Bảng dưới đây là của \(f(x)=x^3-3x+2\).</p>
+        <table>
+          <caption class="meta">Bảng biến thiên \(f(x)=x^3-3x+2\)</caption>
+          <thead>
+            <tr><th>\(x\)</th><th>\(-\infty\)</th><th></th><th>\(-1\)</th><th></th><th>\(1\)</th><th></th><th>\(+\infty\)</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>\(f'(x)\)</th><td></td><td>\(+\)</td><td>\(0\)</td><td>\(-\)</td><td>\(0\)</td><td>\(+\)</td><td></td></tr>
+            <tr><th>\(f(x)\)</th><td>\(-\infty\)</td><td>tăng</td><td>\(4\)</td><td>giảm</td><td>\(0\)</td><td>tăng</td><td>\(+\infty\)</td></tr>
+          </tbody>
+        </table>
+        <p>Đồ thị cắt trục tung tại \(f(0)=2\), đi từ dưới lên, tạo đỉnh \((-1;4)\), xuống đáy \((1;0)\) rồi đi lên. Không có tiệm cận.</p>
+
+        <h2 id="bai-tap">Bài tập</h2>
+        <div class="exercise">
+          <p><strong>Bài 1.</strong> Xét sự đồng biến, nghịch biến của \(f(x)=\dfrac{x-2}{x+1}\).</p>
+          <details class="solution">
+            <summary>Xem lời giải</summary>
+            <p>\(f'(x)=\dfrac{3}{(x+1)^2}&gt;0\) với mọi \(x\ne -1\). Hàm đồng biến trên \((-\infty;-1)\) và đồng biến trên \((-1;+\infty)\).</p>
+          </details>
+        </div>
+        <div class="exercise">
+          <p><strong>Bài 2.</strong> Tìm GTLN, GTNN của \(g(x)=x^3-3x\) trên \([-2;2]\).</p>
+          <details class="solution">
+            <summary>Xem lời giải</summary>
+            <p>\(g'(x)=3x^2-3=0\) tại \(x=\pm 1\). \(g(-2)=-2\), \(g(-1)=2\), \(g(1)=-2\), \(g(2)=2\). GTLN \(=2\), GTNN \(=-2\).</p>
+          </details>
+        </div>
+        <div class="exercise">
+          <p><strong>Bài 3.</strong> Tìm tiệm cận của \(h(x)=\dfrac{2x^2+1}{x^2-4}\).</p>
+          <details class="solution">
+            <summary>Xem lời giải</summary>
+            <p>Tiệm cận đứng \(x=2\), \(x=-2\). Tiệm cận ngang \(y=2\). Không có tiệm cận xiên.</p>
+          </details>
+        </div>
+
+        <h2 id="cong-cu">Công cụ xét dấu đạo hàm bậc hai</h2>
+        <p>Nhập hệ số của \(f'(x)=ax^2+bx+c\). Công cụ kết luận chiều biến thiên trên \(\mathbb{R}\), đúng với các hàm đa thức mà đạo hàm là tam thức bậc hai hoặc bậc thấp hơn.</p>
+        <form class="tool" id="mono-tool">
+          <div class="fields">
+            <label>a <input id="mono-a" value="3" inputmode="decimal"></label>
+            <label>b <input id="mono-b" value="0" inputmode="decimal"></label>
+            <label>c <input id="mono-c" value="-3" inputmode="decimal"></label>
+            <button class="btn primary" type="submit">Xét dấu</button>
+          </div>
+          <div class="output" id="mono-out"></div>
+        </form>
+
+        <div class="done-row">
+          <button class="btn ghost" type="button" data-done="khao-sat">Đánh dấu đã học xong</button>
+          <a class="btn primary" href="tich-phan.html">Chương tiếp: tích phân</a>
+        </div>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="wrap"><p>Khảo sát hàm số · Toán 12</p><p><a href="index.html">Về trang chủ</a></p></div></footer>
+</body>
+</html>

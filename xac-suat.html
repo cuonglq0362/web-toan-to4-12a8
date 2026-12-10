@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xác suất có điều kiện — Toán 12</title>
+  <meta name="description" content="Xác suất cổ điển, xác suất có điều kiện, công thức nhân, xác suất toàn phần và Bayes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">∫</span><span><strong>Toán 12</strong><small>Sổ tay chi tiết</small></span></a>
+    <button class="theme-toggle" type="button">Giao diện tối</button>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Mục lục</button>
+    <nav class="site-nav" id="site-nav">
+      <a href="index.html">Trang chủ</a><a href="khao-sat.html">Khảo sát</a><a href="tich-phan.html">Tích phân</a><a href="oxyz.html">Oxyz</a><a href="xac-suat.html">Xác suất</a><a href="mu-logarit.html">Mũ &amp; log</a><a href="so-phuc.html">Số phức</a><a href="cong-thuc.html">Công thức</a><a href="luyen-tap.html">Luyện tập</a>
+    </nav>
+  </header>
+  <main id="noi-dung" class="wrap page">
+    <div class="layout">
+      <aside class="toc">
+        <strong>Trong trang</strong>
+        <a href="#co-dien">Xác suất cổ điển</a>
+        <a href="#dieu-kien">Có điều kiện</a>
+        <a href="#toan-phan">Toàn phần và Bayes</a>
+        <a href="#bai-tap">Bài tập</a>
+      </aside>
+      <article class="prose">
+        <p class="kicker">Chương bắt buộc</p>
+        <h1>Xác suất có điều kiện</h1>
+        <p class="lead">Câu hỏi của chương là: khi đã biết một phần thông tin, xác suất của biến cố còn lại thay đổi thế nào. Trước đó cần mô hình cổ điển thật chắc, vì hầu hết bài cụ thể vẫn đếm bằng tổ hợp.</p>
+
+        <h2 id="co-dien">1. Mô hình cổ điển</h2>
+        <p>Nếu một phép thử có \(n\) kết quả đồng khả năng và biến cố \(A\) gồm \(k\) kết quả thuận lợi thì \(P(A)=\dfrac{k}{n}\). Rút đồng thời \(k\) phần tử từ \(n\) phần tử thì không gian mẫu có \(C_n^k\) phần tử.</p>
+        <div class="formula">\[C_n^k=\dfrac{n!}{k!(n-k)!},\qquad P(A\cup B)=P(A)+P(B)-P(A\cap B).\]</div>
+        <div class="callout example">
+          <div class="label">Ví dụ 1</div>
+          <p>Hộp có \(5\) bi đỏ và \(3\) bi xanh. Rút cùng lúc \(2\) bi. Xác suất được đúng \(1\) bi đỏ.</p>
+          <ol class="steps">
+            <li>Số cách rút: \(C_8^2=28\).</li>
+            <li>Số cách thuận lợi: \(C_5^1\cdot C_3^1=15\).</li>
+            <li>\(P=\dfrac{15}{28}\).</li>
+          </ol>
+        </div>
+
+        <h2 id="dieu-kien">2. Xác suất có điều kiện</h2>
+        <p>Nếu \(P(B)&gt;0\) thì xác suất của \(A\) khi đã biết \(B\) xảy ra là</p>
+        <div class="formula">\[P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}.\]</div>
+        <p>Suy ra công thức nhân \(P(A\cap B)=P(B)\,P(A\mid B)=P(A)\,P(B\mid A)\). Hai biến cố độc lập khi \(P(A\mid B)=P(A)\), và khi ấy \(P(A\cap B)=P(A)P(B)\). Rút không hoàn lại thì các lần rút không độc lập.</p>
+        <div class="callout example">
+          <div class="label">Ví dụ 2</div>
+          <p>Cùng hộp \(5\) đỏ và \(3\) xanh, rút lần lượt không hoàn lại. Biết viên thứ nhất đỏ, tìm xác suất viên thứ hai đỏ.</p>
+          <p>Sau lần đầu còn \(4\) đỏ trong \(7\) viên, nên \(P=\dfrac{4}{7}\). Nếu không có thông tin về viên đầu, xác suất cả hai viên đỏ là \(\dfrac{5}{8}\cdot\dfrac{4}{7}=\dfrac{5}{14}\), trùng với \(\dfrac{C_5^2}{C_8^2}\).</p>
+        </div>
+        <div class="callout warn">
+          <div class="label">Lỗi hay gặp</div>
+          <p>Dùng \(\dfrac{5}{8}\cdot\dfrac{4}{8}\) cho lần rút không hoàn lại. Nhầm “độc lập” với “xung khắc”: hai biến cố xung khắc có giao rỗng, còn độc lập nói về thông tin không làm đổi xác suất.</p>
+        </div>
+
+        <h2 id="toan-phan">3. Công thức toàn phần và Bayes</h2>
+        <p>Cho \(A_1,\ldots,A_n\) đôi một xung khắc, có tổng là toàn bộ không gian mẫu, và \(P(A_i)&gt;0\). Với biến cố \(B\):</p>
+        <div class="formula">\[P(B)=\sum_{i=1}^{n} P(A_i)\,P(B\mid A_i),\qquad P(A_k\mid B)=\dfrac{P(A_k)\,P(B\mid A_k)}{P(B)}.\]</div>
+        <p>Công thức sau là Bayes: cập nhật xác suất nguyên nhân khi đã thấy kết quả.</p>
+        <div class="callout example">
+          <div class="label">Ví dụ 3</div>
+          <p>Máy A sản xuất \(60\%\) sản phẩm, tỉ lệ phế phẩm \(2\%\). Máy B sản xuất \(40\%\), tỉ lệ phế phẩm \(5\%\). Lấy một sản phẩm và thấy phế phẩm. Tìm xác suất nó do máy A làm ra.</p>
+          <ol class="steps">
+            <li>\(P(A)=0{,}6\), \(P(B)=0{,}4\), \(P(H\mid A)=0{,}02\), \(P(H\mid B)=0{,}05\).</li>
+            <li>\(P(H)=0{,}02\cdot 0{,}6+0{,}05\cdot 0{,}4=0{,}012+0{,}020=0{,}032\).</li>
+            <li>\(P(A\mid H)=\dfrac{0{,}012}{0{,}032}=\dfrac{3}{8}=0{,}375\).</li>
+          </ol>
+          <p>Dù máy A làm nhiều hơn, phế phẩm lại dễ đến từ máy B hơn: \(P(B\mid H)=\dfrac{5}{8}\).</p>
+        </div>
+        <div class="callout note">
+          <div class="label">Cách trình bày bài</div>
+          <p>Vẽ hai tầng: tầng nguyên nhân \(A,B\), tầng kết quả đạt hoặc phế. Điền xác suất trên từng nhánh, nhân dọc một nhánh, cộng các nhánh cùng kết quả. Chỉ sau bước ấy mới viết Bayes.</p>
+        </div>
+
+        <h2 id="bai-tap">Bài tập</h2>
+        <div class="exercise">
+          <p><strong>Bài 1.</strong> Gieo một con xúc xắc cân đối hai lần. Tìm xác suất tổng bằng \(7\).</p>
+          <details class="solution"><summary>Xem lời giải</summary><p>Có \(36\) cặp. Các cặp thuận lợi: \((1;6)\), \((2;5)\), \((3;4)\), \((4;3)\), \((5;2)\), \((6;1)\). Xác suất \(\dfrac{6}{36}=\dfrac{1}{6}\).</p></details>
+        </div>
+        <div class="exercise">
+          <p><strong>Bài 2.</strong> Một lớp có \(40\%\) học sinh chọn ban A. Trong ban A, \(30\%\) tham gia đội tuyển. Ngoài ban A, \(10\%\) tham gia đội tuyển. Chọn ngẫu nhiên một học sinh thấy thuộc đội tuyển. Xác suất học sinh đó thuộc ban A.</p>
+          <details class="solution">
+            <summary>Xem lời giải</summary>
+            <p>\(P(T)=0{,}4\cdot 0{,}3+0{,}6\cdot 0{,}1=0{,}18\). \(P(A\mid T)=\dfrac{0{,}12}{0{,}18}=\dfrac{2}{3}\).</p>
+          </details>
+        </div>
+        <div class="exercise">
+          <p><strong>Bài 3.</strong> Rút lần lượt hai lá từ bộ \(52\) lá, không hoàn lại. Tìm xác suất lá thứ hai là át, biết lá thứ nhất là át.</p>
+          <details class="solution"><summary>Xem lời giải</summary><p>Còn \(3\) át trong \(51\) lá, nên xác suất bằng \(\dfrac{3}{51}=\dfrac{1}{17}\).</p></details>
+        </div>
+        <div class="done-row">
+          <button class="btn ghost" type="button" data-done="xac-suat">Đánh dấu đã học xong</button>
+          <a class="btn primary" href="mu-logarit.html">Ôn tiếp: mũ và logarit</a>
+        </div>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="wrap"><p>Xác suất có điều kiện · Toán 12</p><p><a href="index.html">Về trang chủ</a></p></div></footer>
+</body>
+</html>

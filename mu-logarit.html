@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hàm số mũ và lôgarit — ôn Toán 12</title>
+  <meta name="description" content="Ôn lũy thừa, lôgarit, phương trình, bất phương trình và đồ thị hàm mũ, hàm logarit.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">∫</span><span><strong>Toán 12</strong><small>Sổ tay chi tiết</small></span></a>
+    <button class="theme-toggle" type="button">Giao diện tối</button>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Mục lục</button>
+    <nav class="site-nav" id="site-nav">
+      <a href="index.html">Trang chủ</a><a href="khao-sat.html">Khảo sát</a><a href="tich-phan.html">Tích phân</a><a href="oxyz.html">Oxyz</a><a href="xac-suat.html">Xác suất</a><a href="mu-logarit.html">Mũ &amp; log</a><a href="so-phuc.html">Số phức</a><a href="cong-thuc.html">Công thức</a><a href="luyen-tap.html">Luyện tập</a>
+    </nav>
+  </header>
+  <main id="noi-dung" class="wrap page">
+    <div class="layout">
+      <aside class="toc">
+        <strong>Trong trang</strong>
+        <a href="#luy-thua">Lũy thừa</a>
+        <a href="#logarit">Lôgarit</a>
+        <a href="#phuong-trinh">Phương trình</a>
+        <a href="#bat">Bất phương trình</a>
+        <a href="#ham">Đồ thị</a>
+        <a href="#bai-tap">Bài tập</a>
+      </aside>
+      <article class="prose">
+        <p class="kicker">Ôn lớp 11, dùng suốt lớp 12</p>
+        <h1>Hàm số mũ và hàm số lôgarit</h1>
+        <p class="lead">Trong chương trình hiện hành, chương này học ở lớp 11. Lớp 12 vẫn cần nó để giải phương trình, khảo sát hàm mũ, tính nguyên hàm \(a^x\) và đọc các bài lãi suất, tăng trưởng.</p>
+
+        <h2 id="luy-thua">1. Lũy thừa</h2>
+        <p>Với \(a&gt;0\) và \(a\ne 1\), hàm \(y=a^x\) xác định trên \(\mathbb{R}\), luôn dương. Nếu \(a&gt;1\), hàm đồng biến; nếu \(0&lt;a&lt;1\), hàm nghịch biến. Các quy tắc: \(a^{m}a^{n}=a^{m+n}\), \(\dfrac{a^{m}}{a^{n}}=a^{m-n}\), \((a^{m})^{n}=a^{mn}\), \((ab)^n=a^nb^n\).</p>
+        <div class="callout note">
+          <div class="label">Đạo hàm</div>
+          <p>\((e^x)'=e^x\), \((a^x)'=a^x\ln a\). Vì \(\ln a&lt;0\) khi \(0&lt;a&lt;1\), đạo hàm âm và hàm nghịch biến, khớp với đồ thị.</p>
+        </div>
+
+        <h2 id="logarit">2. Lôgarit</h2>
+        <p>\(\log_a b\) là số mũ \(x\) sao cho \(a^x=b\), với \(a&gt;0\), \(a\ne 1\), \(b&gt;0\). Hệ quả: \(a^{\log_a b}=b\) và \(\log_a(a^x)=x\).</p>
+        <ul>
+          <li>\(\log_a(bc)=\log_a b+\log_a c\), với \(b,c&gt;0\).</li>
+          <li>\(\log_a\dfrac{b}{c}=\log_a b-\log_a c\).</li>
+          <li>\(\log_a(b^n)=n\log_a b\), \(b&gt;0\).</li>
+          <li>\(\log_a b=\dfrac{\log_c b}{\log_c a}=\dfrac{1}{\log_b a}\), các biểu thức có nghĩa.</li>
+          <li>\(\log_a b=\log_a c\) thì \(b=c\), miễn là cùng cơ số hợp lệ và đối số dương.</li>
+        </ul>
+        <div class="callout example">
+          <div class="label">Ví dụ 1</div>
+          <p>\(\log_9 27=\dfrac{\ln 27}{\ln 9}=\dfrac{3\ln 3}{2\ln 3}=\dfrac{3}{2}\).</p>
+          <p>\(\log_2 3+\log_2\dfrac{1}{3}=\log_2\left(3\cdot\dfrac{1}{3}\right)=\log_2 1=0\).</p>
+        </div>
+
+        <h2 id="phuong-trinh">3. Phương trình</h2>
+        <p>Quy trình ngắn: đặt điều kiện, đưa về cùng cơ số hoặc đặt ẩn phụ, giải, rồi đối chiếu điều kiện. Với \(a&gt;0\), \(a\ne 1\), phương trình \(a^{f(x)}=a^{g(x)}\) tương đương \(f(x)=g(x)\) trên điều kiện của đề.</p>
+        <div class="callout example">
+          <div class="label">Ví dụ 2</div>
+          <p>Giải \(4^x-3\cdot 2^x-4=0\).</p>
+          <ol class="steps">
+            <li>\(4^x=(2^x)^2\). Đặt \(t=2^x&gt;0\).</li>
+            <li>\(t^2-3t-4=0\), \((t-4)(t+1)=0\). Nhận \(t=4\), loại \(t=-1\).</li>
+            <li>\(2^x=4=2^2\), nên \(x=2\).</li>
+          </ol>
+        </div>
+        <div class="callout example">
+          <div class="label">Ví dụ 3</div>
+          <p>Giải \(\log_2(x-1)+\log_2(x+1)=3\).</p>
+          <ol class="steps">
+            <li>Điều kiện: \(x-1&gt;0\) và \(x+1&gt;0\), tức \(x&gt;1\).</li>
+            <li>\(\log_2\bigl((x-1)(x+1)\bigr)=3\), nên \(x^2-1=8\), \(x^2=9\).</li>
+            <li>\(x=3\) hoặc \(x=-3\). Chỉ \(x=3\) thỏa \(x&gt;1\).</li>
+          </ol>
+        </div>
+
+        <h2 id="bat">4. Bất phương trình</h2>
+        <p>Nếu cơ số lớn hơn \(1\), hàm mũ và hàm logarit cùng chiều với bất đẳng thức. Nếu cơ số nằm trong \((0;1)\), khi đưa về số mũ hoặc đối số thì đảo chiều.</p>
+        <div class="callout example">
+          <div class="label">Ví dụ 4</div>
+          <p>Giải \(\log_{1/2}(x-1)\ge -2\).</p>
+          <ol class="steps">
+            <li>Điều kiện \(x-1&gt;0\), tức \(x&gt;1\).</li>
+            <li>Cơ số \(\dfrac{1}{2}&lt;1\), nên bất phương trình đảo chiều khi bỏ logarit: \(x-1\le \left(\dfrac{1}{2}\right)^{-2}=4\).</li>
+            <li>\(x\le 5\). Giao với điều kiện: \(1&lt;x\le 5\).</li>
+          </ol>
+        </div>
+        <div class="callout warn">
+          <div class="label">Lỗi hay gặp</div>
+          <p>Biến đổi \(\log A+\log B\) trước khi ghi điều kiện \(A&gt;0\), \(B&gt;0\). Nhận nghiệm âm của ẩn phụ \(t=a^x\). Quên đảo chiều khi cơ số nhỏ hơn \(1\).</p>
+        </div>
+
+        <h2 id="ham">5. Đồ thị và một ứng dụng</h2>
+        <p>Đồ thị \(y=a^x\) và \(y=\log_a x\) đối xứng nhau qua đường \(y=x\), vì chúng là hàm ngược. Hàm logarit chỉ xác định khi đối số dương, tiệm cận đứng là trục tung.</p>
+        <p>Lãi kép: vốn \(A_0\), lãi suất \(r\) mỗi kỳ, sau \(n\) kỳ số tiền là \(A=A_0(1+r)^n\). Gửi \(10\) triệu đồng với \(r=6\%\) một năm, sau \(3\) năm:</p>
+        <div class="formula">\[A=10\cdot(1{,}06)^3=10\cdot 1{,}191016=11{,}91016\]</div>
+        <p>tức khoảng \(11\,910\,160\) đồng, nếu lãi nhập gốc mỗi năm và không phát sinh phí.</p>
+
+        <h2 id="bai-tap">Bài tập</h2>
+        <div class="exercise">
+          <p><strong>Bài 1.</strong> Giải \(9^x-4\cdot 3^x+3=0\).</p>
+          <details class="solution"><summary>Xem lời giải</summary><p>Đặt \(t=3^x&gt;0\). \(t^2-4t+3=0\), \((t-1)(t-3)=0\). \(t=1\) cho \(x=0\); \(t=3\) cho \(x=1\).</p></details>
+        </div>
+        <div class="exercise">
+          <p><strong>Bài 2.</strong> Giải \(\log_3(2x-1)=2\).</p>
+          <details class="solution"><summary>Xem lời giải</summary><p>Điều kiện \(2x-1&gt;0\). \(2x-1=9\), \(x=5\), thỏa điều kiện.</p></details>
+        </div>
+        <div class="exercise">
+          <p><strong>Bài 3.</strong> Tìm tập xác định của \(y=\log_2(4-x^2)\).</p>
+          <details class="solution"><summary>Xem lời giải</summary><p>\(4-x^2&gt;0\), \(|x|&lt;2\), nên \(x\in(-2;2)\).</p></details>
+        </div>
+        <div class="done-row">
+          <button class="btn ghost" type="button" data-done="mu-logarit">Đánh dấu đã học xong</button>
+          <a class="btn primary" href="so-phuc.html">Chuyên đề tiếp: số phức</a>
+        </div>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="wrap"><p>Mũ và lôgarit · ôn cho Toán 12</p><p><a href="index.html">Về trang chủ</a></p></div></footer>
+</body>
+</html>
